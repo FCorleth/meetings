@@ -1,7 +1,11 @@
 import { app, BrowserWindow } from "electron";
+import serve from "electron-serve";
 import path from "node:path";
 
-function createWindow() {
+const isDev = !app.isPackaged;
+const loadURL = serve({ directory: "out" });
+
+async function createWindow() {
   const window = new BrowserWindow({
     width: 800,
     height: 600,
@@ -10,7 +14,11 @@ function createWindow() {
     },
   });
 
-  window.loadURL("http://localhost:3000");
+  if (isDev) {
+    await window.loadURL("http://localhost:3000");
+  } else {
+    await loadURL(window);
+  }
 }
 
 app.whenReady().then(() => {
