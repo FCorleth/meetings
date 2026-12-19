@@ -88,12 +88,13 @@ Formato: `<type>(<scope>): <subject>`
 
 ## 5. Padrão de Pull Requests (PRs)
 
-- **Título:** Segue o mesmo formato dos commits (`<type>(<scope>): <short description>` em inglês).
+- **Idioma:** Título e descrição do PR em **português (PT-BR)**.
+- **Título:** Em linguagem natural, claro e objetivo (sem prefixos de commit/branch).
 - **Tamanho:** PRs focados em uma única entrega/objetivo; evitar PRs gigantes misturando refatorações não relacionadas com features.
 - **Descrição obrigatória do PR:**
-  1. **Context / Why:** O que motivou a mudança.
-  2. **Changes:** Resumo objetivo do que foi implementado.
-  3. **How to Test:** Passos para validar localmente (incluindo impacto em áudio/latência quando aplicável).
+  1. **Contexto:** O que motivou a mudança.
+  2. **Alterações:** Resumo objetivo do que foi implementado.
+  3. **Como testar:** Passos para validar localmente (incluindo impacto em áudio/latência quando aplicável).
 - **Checklist antes de abrir/mergear:**
   - [ ] Código, comentários e testes em inglês.
   - [ ] Lint e type-check passando (`eslint`/`tsc` no desktop, `ruff`/`mypy` na API).
