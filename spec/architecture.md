@@ -104,7 +104,7 @@ erDiagram
     USERS {
         uuid id PK
         string email UK
-        string name
+        string username
         string password_hash
         timestamp created_at
     }
@@ -121,17 +121,15 @@ erDiagram
     MEETINGS {
         uuid id PK
         uuid user_id FK
-        string title
-        string source_lang
-        string target_lang
+        string source_language
+        string target_language
         timestamp started_at
         timestamp ended_at
     }
 
-    TRANSCRIPT_SEGMENTS {
+    MEETING_TRANSCRIPT_SEGMENTS {
         uuid id PK
         uuid meeting_id FK
-        string direction
         string speaker_label
         text original_text
         text translated_text
