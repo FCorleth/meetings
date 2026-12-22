@@ -1,8 +1,11 @@
+import uuid
 from datetime import timedelta
 
+import jwt
+import pytest
 from fastapi.testclient import TestClient
 
-from app.core.security import create_access_token
+from app.core.security import create_access_token, get_jwt_algorithm, get_jwt_secret_key
 
 
 def test_register_creates_user_without_exposing_password_hash(
@@ -181,3 +184,55 @@ def test_register_rejects_blank_or_too_short_trimmed_username(
             },
         )
         assert response.status_code == 422
+
+
+def test_login_uses_jwt_access_token_expire_minutes_env(
+    client: TestClient,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("JWT_ACCESS_TOKEN_EXPIRE_MINUTES", "45")
+    client.post(
+        "/auth/register",
+        json={
+            "username": "Fabio",
+            "email": "fabio@example.com",
+            "password": "strongpassword123",
+        },
+    )
+
+    response = client.post(
+        "/auth/login",
+        json={
+            "email": "fabio@example.com",
+            "password": "strongpassword123",
+        },
+    )
+
+    assert response.status_code == 200
+    token = response.json()["access_token"]
+    payload = jwt.decode(
+        token,
+        get_jwt_secret_key(),
+        algorithms=[get_jwt_algorithm()],
+    )
+    assert payload["exp"] - payload["iat"] == 45 * 60
+
+
+def test_me_with_nonexistent_user_token_returns_401(client: TestClient) -> None:
+    token = create_access_token(subject=str(uuid.uuid4()))
+
+    response = client.get(
+        "/auth/me",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+    assert response.status_code == 401
+
+
+def test_me_with_non_uuid_subject_token_returns_401(client: TestClient) -> None:
+    token = create_access_token(subject="not-a-valid-uuid")
+
+    response = client.get(
+        "/auth/me",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+    assert response.status_code == 401
