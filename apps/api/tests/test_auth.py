@@ -166,3 +166,18 @@ def test_me_with_expired_token_returns_401(client: TestClient) -> None:
         headers={"Authorization": f"Bearer {expired_token}"},
     )
     assert response.status_code == 401
+
+
+def test_register_rejects_blank_or_too_short_trimmed_username(
+    client: TestClient,
+) -> None:
+    for invalid_username in ("   ", " a "):
+        response = client.post(
+            "/auth/register",
+            json={
+                "username": invalid_username,
+                "email": "fabio@example.com",
+                "password": "strongpassword123",
+            },
+        )
+        assert response.status_code == 422
