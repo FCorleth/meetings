@@ -6,7 +6,7 @@ Este documento define os padrões de engenharia, nomenclatura, código, commits 
 
 ## 1. Idioma do Projeto
 
-- **Código, comentários, docstrings e testes:** Estritamente em **inglês** (nomes de variáveis, funções, classes, endpoints, tabelas, eventos WebSocket e mensagens de erro internas).
+- **Código e testes:** Estritamente em **inglês** (nomes de variáveis, funções, classes, endpoints, tabelas, eventos WebSocket e mensagens de erro internas).
 - **Documentação técnica (`spec/`, `README.md`) e comunicação de produto:** Português (PT-BR).
 - **Interface do usuário (UI) e textos voltados ao usuário final:** Português (PT-BR) no MVP, estruturados para futura internacionalização (i18n).
 
