@@ -32,12 +32,8 @@ class User(Base):
     )
 
     meetings: Mapped[list[Meeting]] = relationship(
-        back_populates="user",
-        cascade="all, delete-orphan",
-        passive_deletes=True
+        back_populates="user", cascade="all, delete-orphan", passive_deletes=True
     )
     voice_profile: Mapped[VoiceProfile | None] = relationship(
-        back_populates="user",
-        cascade="all, delete-orphan",
-        passive_deletes=True
+        back_populates="user", cascade="all, delete-orphan", passive_deletes=True
     )

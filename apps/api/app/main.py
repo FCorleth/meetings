@@ -11,6 +11,7 @@ app = FastAPI()
 
 app.include_router(auth_router)
 
+
 @app.get("/health")
 def get_health():
     if engine is None:

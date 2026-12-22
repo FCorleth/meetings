@@ -13,13 +13,15 @@ def get_jwt_secret_key() -> str:
 
     return secret_key
 
+
 def get_jwt_algorithm() -> str:
     algorithm = os.getenv("JWT_ALGORITHM")
-    
+
     if not algorithm:
         return "HS256"
 
     return algorithm
+
 
 def get_jwt_access_token_expire_minutes() -> int:
     jwt_access_token_expire_minutes = os.getenv("JWT_ACCESS_TOKEN_EXPIRE_MINUTES")
@@ -29,22 +31,25 @@ def get_jwt_access_token_expire_minutes() -> int:
 
     return int(jwt_access_token_expire_minutes)
 
+
 password_hash = PasswordHash.recommended()
+
 
 def generate_hash(password: str) -> str:
     hashed_password = password_hash.hash(password)
 
     return hashed_password
-    
+
 
 def verify_hash(password: str, hashed_password: str) -> bool:
     is_correct_password = password_hash.verify(password, hashed_password)
 
     return is_correct_password
 
+
 def create_access_token(
     subject: str,
-    expires_delta: timedelta | None = None, 
+    expires_delta: timedelta | None = None,
 ) -> str:
     now = datetime.now(timezone.utc)
     expire = now + (
@@ -54,9 +59,9 @@ def create_access_token(
     )
 
     payload = {
-        "sub": subject, # quem é o dono daquele token
-        "iat": now, # data de criação do token
-        "exp": expire, # data de expiração do token
+        "sub": subject,  # quem é o dono daquele token
+        "iat": now,  # data de criação do token
+        "exp": expire,  # data de expiração do token
     }
 
     return jwt.encode(
@@ -65,17 +70,18 @@ def create_access_token(
         algorithm=get_jwt_algorithm(),
     )
 
+
 def decode_access_token(token: str) -> str:
     payload = jwt.decode(
         token,
         get_jwt_secret_key(),
         algorithms=[get_jwt_algorithm()],
-        options={"require": ["sub", "exp"]}
+        options={"require": ["sub", "exp"]},
     )
 
     subject = payload.get("sub")
 
     if not isinstance(subject, str) or not subject:
         raise jwt.InvalidTokenError("Invalid token subject")
-     
+
     return subject
