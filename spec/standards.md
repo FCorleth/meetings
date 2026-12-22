@@ -96,7 +96,7 @@ Formato: `<type>(<scope>): <subject>`
   2. **Alterações:** Resumo objetivo do que foi implementado.
   3. **Como testar:** Passos para validar localmente (incluindo impacto em áudio/latência quando aplicável).
 - **Checklist antes de abrir/mergear:**
-  - [ ] Código, comentários e testes em inglês.
+  - [ ] Código e testes em inglês.
   - [ ] Lint e type-check passando (`eslint`/`tsc` no desktop, `ruff`/`mypy` na API).
   - [ ] Testes automatizados adicionados/atualizados e passando.
   - [ ] Nenhum segredo, chave de API ou arquivo temporário incluído no diff.
