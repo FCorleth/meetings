@@ -4,9 +4,14 @@ from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
+from app.api.auth import router as auth_router
+from app.api.exception_handlers import register_exception_handlers
 from app.db.session import engine
 
 app = FastAPI()
+
+register_exception_handlers(app)
+app.include_router(auth_router)
 
 
 @app.get("/health")

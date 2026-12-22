@@ -18,10 +18,7 @@ class VoiceProfile(Base):
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
     user_id: Mapped[uuid.UUID] = mapped_column(
-        Uuid,
-        ForeignKey("users.id", ondelete="CASCADE"),
-        unique=True,
-        index=True
+        Uuid, ForeignKey("users.id", ondelete="CASCADE"), unique=True, index=True
     )
     provider: Mapped[str] = mapped_column(String(30))
     provider_voice_id: Mapped[str] = mapped_column(String(255))
@@ -40,4 +37,4 @@ class VoiceProfile(Base):
         onupdate=func.now(),
     )
 
-    user:Mapped[User] = relationship(back_populates="voice_profile")
+    user: Mapped[User] = relationship(back_populates="voice_profile")

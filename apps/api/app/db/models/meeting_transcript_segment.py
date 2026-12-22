@@ -17,9 +17,7 @@ class MeetingTranscriptSegment(Base):
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
     meeting_id: Mapped[uuid.UUID] = mapped_column(
-        Uuid,
-        ForeignKey("meetings.id", ondelete="CASCADE"),
-        index=True
+        Uuid, ForeignKey("meetings.id", ondelete="CASCADE"), index=True
     )
     speaker_label: Mapped[str] = mapped_column(String(30))
     original_text: Mapped[str] = mapped_column(Text)

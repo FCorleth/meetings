@@ -19,24 +19,18 @@ class Meeting(Base):
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
     user_id: Mapped[uuid.UUID] = mapped_column(
-        Uuid,
-        ForeignKey("users.id", ondelete="CASCADE"),
-        index=True
+        Uuid, ForeignKey("users.id", ondelete="CASCADE"), index=True
     )
     source_language: Mapped[str] = mapped_column(String(30))
     target_language: Mapped[str] = mapped_column(String(30))
     started_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True),
-        server_default=func.now()
+        DateTime(timezone=True), server_default=func.now()
     )
     ended_at: Mapped[datetime | None] = mapped_column(
-        DateTime(timezone=True),
-        default=None
+        DateTime(timezone=True), default=None
     )
 
     user: Mapped[User] = relationship(back_populates="meetings")
     segments: Mapped[list[MeetingTranscriptSegment]] = relationship(
-        back_populates="meeting",
-        cascade="all, delete-orphan",
-        passive_deletes=True
+        back_populates="meeting", cascade="all, delete-orphan", passive_deletes=True
     )
