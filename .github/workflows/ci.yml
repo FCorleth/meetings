@@ -27,8 +27,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Lint
-        run: npm run lint
+      - name: Quality check (ESLint & Prettier)
+        run: npm run quality:check
 
       - name: Build Electron main & preload
         run: npm run electron:build
