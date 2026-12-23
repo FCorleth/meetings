@@ -2,7 +2,7 @@ import { app, BrowserWindow, ipcMain } from "electron";
 import serve from "electron-serve";
 import path from "node:path";
 
-import { clearToken, getToken, saveToken } from "./token-storage";
+import { clearToken, getToken, saveToken } from "./tokenStorage";
 
 const isDev = !app.isPackaged;
 const loadURL = serve({ directory: "out" });

@@ -23,9 +23,9 @@ Este documento define os padrões de engenharia, nomenclatura, código, commits 
 
 - **Componentes React:** `PascalCase.tsx` (ex.: `SubtitleOverlay.tsx`, `VoiceEnrollmentCard.tsx`).
 - **Hooks React:** `camelCase.ts` com prefixo `use` (ex.: `useAudioCapture.ts`, `useMeetingSocket.ts`).
-- **Utilitários, serviços, stores, tipos e scripts Electron:** `kebab-case.ts` (ex.: `audio-worklet-processor.ts`, `ws-client.ts`, `bypass-controller.ts`).
+- **Utilitários, serviços, stores, tipos e scripts Electron:** `camelCase.ts` (ex.: `audioWorkletProcessor.ts`, `wsClient.ts`, `bypassController.ts`).
 - **Rotas App Router (Next.js):** Padrão do framework (`page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`) dentro de pastas `kebab-case`.
-- **Testes:** Mesmo nome do arquivo testado com sufixo `.test.ts` ou `.test.tsx` (ex.: `ws-client.test.ts`).
+- **Testes:** Mesmo nome do arquivo testado com sufixo `.test.ts` ou `.test.tsx` (ex.: `wsClient.test.ts`).
 
 ### Backend (`apps/api`) — Python / FastAPI
 
