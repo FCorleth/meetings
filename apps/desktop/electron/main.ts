@@ -1,6 +1,8 @@
-import { app, BrowserWindow } from "electron";
+import { app, BrowserWindow, ipcMain } from "electron";
 import serve from "electron-serve";
 import path from "node:path";
+
+import { clearToken, getToken, saveToken } from "./tokenStorage";
 
 const isDev = !app.isPackaged;
 const loadURL = serve({ directory: "out" });
@@ -21,7 +23,14 @@ async function createWindow() {
   }
 }
 
+function registerAuthIpcHandlers() {
+  ipcMain.handle("auth:save-token", (_event, token: string) => saveToken(token));
+  ipcMain.handle("auth:get-token", () => getToken());
+  ipcMain.handle("auth:clear-token", () => clearToken());
+}
+
 app.whenReady().then(() => {
+  registerAuthIpcHandlers();
   createWindow();
 
   app.on("activate", () => {
