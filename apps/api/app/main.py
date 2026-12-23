@@ -1,6 +1,7 @@
 import time
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
@@ -8,10 +9,24 @@ from app.api.auth import router as auth_router
 from app.api.exception_handlers import register_exception_handlers
 from app.db.session import engine
 
+ALLOWED_ORIGINS = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "app://-"
+]
+
 app = FastAPI()
 
 register_exception_handlers(app)
+
 app.include_router(auth_router)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=ALLOWED_ORIGINS,
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 @app.get("/health")
