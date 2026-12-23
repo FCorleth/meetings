@@ -65,8 +65,10 @@ export function useAuth() {
 
   async function logout(): Promise<void> {
     await clearAuthToken();
-    queryClient.clear();
     queryClient.setQueryData(AUTH_ME_QUERY_KEY, null);
+    queryClient.removeQueries({
+      predicate: (query) => query.queryKey[0] !== "auth",
+    });
   }
 
   return {
