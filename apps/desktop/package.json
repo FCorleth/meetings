@@ -10,6 +10,10 @@
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest --watch",
     "lint": "eslint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "quality:check": "npm run lint && npm run format:check",
+    "quality:fix": "eslint --fix && npm run format",
     "electron:build": "tsc -p tsconfig.electron.json",
     "electron:dev": "npm run electron:build && electron ."
   },
@@ -34,6 +38,8 @@
     "electron": "^45.8.2",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "^3.10.3",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^5.1.2"
