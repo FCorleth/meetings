@@ -9,11 +9,7 @@ from app.api.auth import router as auth_router
 from app.api.exception_handlers import register_exception_handlers
 from app.db.session import engine
 
-ALLOWED_ORIGINS = [
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
-    "app://-"
-]
+ALLOWED_ORIGINS = ["http://localhost:3000", "http://127.0.0.1:3000", "app://-"]
 
 app = FastAPI()
 
