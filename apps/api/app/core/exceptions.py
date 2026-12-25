@@ -10,6 +10,18 @@ class ConflictError(Exception):
         super().__init__(detail)
 
 
+class NotFoundError(Exception):
+    def __init__(self, detail: str = "Not found") -> None:
+        self.detail = detail
+        super().__init__(detail)
+
+
+class BadRequestError(Exception):
+    def __init__(self, detail: str = "Bad request") -> None:
+        self.detail = detail
+        super().__init__(detail)
+
+
 class VoiceProviderError(Exception):
     def __init__(self, detail: str = "Voice provider error") -> None:
         self.detail = detail
