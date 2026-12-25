@@ -90,4 +90,29 @@ describe("apiRequest", () => {
     const result = await apiRequest<void>("/sessions/1", { method: "DELETE" });
     expect(result).toBeUndefined();
   });
+
+  it("omits JSON Content-Type header when body is FormData", async () => {
+    const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(
+      new Response(JSON.stringify({ id: "vp-1" }), {
+        status: 201,
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const formData = new FormData();
+    formData.append("duration_seconds", "35");
+
+    const result = await apiRequest<{ id: string }>("/voice-profile", {
+      method: "POST",
+      token: "jwt-secret-token",
+      body: formData,
+    });
+
+    expect(result).toEqual({ id: "vp-1" });
+    const [, requestInit] = fetchMock.mock.calls[0];
+    const headers = requestInit?.headers as Record<string, string>;
+    expect(headers["Content-Type"]).toBeUndefined();
+    expect(headers.Authorization).toBe("Bearer jwt-secret-token");
+  });
 });
