@@ -1,23 +1,17 @@
 "use client";
 
-import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { ApiError } from "@/core/errors";
-import { clearAuthToken, getAuthToken, saveAuthToken } from "@/lib/tokenStore";
+import { clearAuthToken, saveAuthToken } from "@/lib/tokenStore";
 import { getCurrentUser, loginUser, registerUser } from "@/services/auth";
 import type { LoginPayload, RegisterPayload, User } from "@/types/auth";
 
 export const AUTH_ME_QUERY_KEY = ["auth", "me"] as const;
 
 async function fetchSessionUser(): Promise<User | null> {
-  const authToken = await getAuthToken();
-
-  if (!authToken) {
-    return null;
-  }
-
   try {
-    return await getCurrentUser(authToken);
+    return await getCurrentUser();
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
       await clearAuthToken();
@@ -41,7 +35,7 @@ export function useAuth() {
     mutationFn: async (payload: LoginPayload) => {
       const { access_token } = await loginUser(payload);
       await saveAuthToken(access_token);
-      return await getCurrentUser(access_token);
+      return await getCurrentUser();
     },
     onSuccess: (user: User) => {
       queryClient.setQueryData(AUTH_ME_QUERY_KEY, user);
@@ -56,7 +50,7 @@ export function useAuth() {
         password: payload.password,
       });
       await saveAuthToken(access_token);
-      return await getCurrentUser(access_token);
+      return await getCurrentUser();
     },
     onSuccess: (user: User) => {
       queryClient.setQueryData(AUTH_ME_QUERY_KEY, user);

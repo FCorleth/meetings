@@ -1,4 +1,5 @@
 import { apiRequest } from "@/lib/apiClient";
+import { authApiRequest } from "@/lib/authApiClient";
 import type { LoginPayload, RegisterPayload, TokenResponse, User } from "@/types/auth";
 
 export function registerUser(payload: RegisterPayload): Promise<User> {
@@ -15,9 +16,8 @@ export function loginUser(payload: LoginPayload): Promise<TokenResponse> {
   });
 }
 
-export function getCurrentUser(token: string): Promise<User> {
-  return apiRequest<User>("/auth/me", {
+export function getCurrentUser(): Promise<User> {
+  return authApiRequest<User>("/auth/me", {
     method: "GET",
-    token,
   });
 }

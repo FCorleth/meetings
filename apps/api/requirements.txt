@@ -7,8 +7,11 @@ argon2-cffi-bindings==26.2.0
 ast_serialize==0.13.1
 certifi==2026.11.20
 cffi==2.1.1
+charset-normalizer==3.5.3
 click==8.5.1
+cryptography==51.0.1
 dnspython==2.9.2
+elevenlabs==2.86.0
 email-validator==2.4.0
 fastapi==0.168.3
 h11==0.16.0
@@ -34,9 +37,13 @@ pydantic_core==2.50.5
 Pygments==2.21.0
 PyJWT==2.15.1
 pytest==9.2.0
+python-multipart==0.0.37
+requests==2.34.2
 ruff==0.17.8
 SQLAlchemy==2.1.10
 starlette==1.11.2
 typing-inspection==0.4.5
 typing_extensions==4.16.0
+urllib3==2.8.1
 uvicorn==0.58.0
+websockets==17.4

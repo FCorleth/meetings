@@ -1,6 +1,6 @@
 from fastapi import APIRouter, status
 
-from app.api.dependencies import CurrentUser, DbSession
+from app.core.dependencies import CurrentUser, DbSession
 from app.db.models import User
 from app.schemas.auth import TokenResponse, UserLogin, UserRegister, UserResponse
 from app.services.auth import login_user_service, register_user_service
